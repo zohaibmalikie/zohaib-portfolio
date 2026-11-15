@@ -24,3 +24,7 @@ export function mergeProjects(primary: Project[], fallback: Project[]): Project[
   }
   return [...bySlug.values()];
 }
+
+export function mergeCatalogProjects(primary: Project[], fallback: Project[]): Project[] {
+  return mergeProjects(primary, fallback).filter((project) => project.slug !== "ledstore");
+}

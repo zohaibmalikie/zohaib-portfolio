@@ -141,6 +141,64 @@ export const fallbackServices: Service[] = [
 
 export const fallbackProjects: Project[] = [
   {
+    _id: "project-kide-commerce",
+    title: "KIDE Commerce",
+    slug: "kide-commerce",
+    shortDescription:
+      "APIs, integrations, and merchant onboarding for a managed headless ecommerce platform built on Medusa.js.",
+    mainImage: localImage(
+      "/assets/img/portfolio/kide-commerce/admin-block-editor.webp",
+      "The block editor in the KIDE Commerce admin"
+    ),
+    solution: paragraphBlock(
+      "kide-commerce-role",
+      "I work on APIs and third-party integrations at KIDE Commerce and help merchants onboard and migrate existing stores. My role also covers databases, performance optimization, and workflow automation."
+    ),
+    techStack: ["Medusa.js", "REST APIs", "GraphQL", "n8n"],
+    servicesProvided: [
+      "APIs and onboarding",
+      "Third-party integrations",
+      "Store migrations",
+      "Performance optimization and workflow automation"
+    ],
+    projectUrl: "https://kidecommerce.com/contact/",
+    featured: true,
+    seo: {
+      title: "KIDE Commerce APIs and Merchant Onboarding | Zohaib Ramzan",
+      description:
+        "My work on APIs, integrations, merchant onboarding, and store migrations for the KIDE Commerce headless ecommerce platform."
+    }
+  },
+  {
+    _id: "project-leimauslaite",
+    title: "Leimauslaite.fi",
+    slug: "leimauslaite",
+    shortDescription:
+      "REST APIs, payroll integrations, and data imports for a Finnish time-tracking application.",
+    mainImage: localImage(
+      "/assets/img/portfolio/leimauslaite/payroll-report.webp",
+      "A payroll report in the Leimauslaite time-tracking application"
+    ),
+    solution: paragraphBlock(
+      "leimauslaite-role",
+      "I work on the REST API, webhook notifications, and payroll integrations for Leimauslaite.fi. During customer rollouts, I help import historical timesheets and opening balances and connect the application to customers’ existing systems."
+    ),
+    techStack: ["REST APIs", "Webhooks", "Databases"],
+    servicesProvided: [
+      "APIs and integrations",
+      "Payroll system integration",
+      "Timesheet and balance imports",
+      "Database performance"
+    ],
+    projectUrl: "https://leimauslaite.fi/tietoa-meista/",
+    featured: true,
+    seo: {
+      title: "Leimauslaite API and Payroll Integrations | Zohaib Ramzan",
+      description:
+        "My work on REST APIs, webhooks, payroll integrations, and timesheet imports for the Leimauslaite.fi time-tracking application."
+    }
+  },
+  {
     _id: "project-partco-electronics-store",
     title: "Partco Electronics Store",
     slug: "partco-electronics-store",
@@ -162,7 +220,7 @@ export const fallbackProjects: Project[] = [
     ),
     solution: paragraphBlock(
       "partco-solution",
-      "I supported AI Cloud Commerce maintenance and management work for the store experience, with attention to search-first navigation, clear category browsing, filterable catalogs, trust sections, and conversion-focused UI patterns."
+      "I worked on the storefront frontend for this AI Commerce Cloud customer, supporting search-first navigation, category browsing, catalog filters, and layouts for campaigns and customer support."
     ),
     techStack: [
       "Svelte",
@@ -172,7 +230,7 @@ export const fallbackProjects: Project[] = [
       "Full-Stack Development"
     ],
     servicesProvided: [
-      "AI Cloud Commerce maintenance and management",
+      "Frontend development",
       "Ecommerce UI/UX refinement",
       "Product discovery improvements",
       "Responsive catalog interface",
@@ -193,10 +251,10 @@ export const fallbackProjects: Project[] = [
   },
   {
     _id: "project-warehouse-equipment-b2b",
-    title: "B2B Industrial Ecommerce Website for Warehouse Equipment",
+    title: "Rastec | B2B Warehouse Equipment Store",
     slug: "warehouse-equipment-b2b-ecommerce",
     shortDescription:
-      "A professional B2B ecommerce website for industrial warehouse and logistics equipment with structured catalogs, responsive product categories, and quote/cart flows.",
+      "Frontend development for Rastec’s AI Commerce Cloud storefront, covering its warehouse equipment catalog, responsive category pages, and quote and cart flows.",
     projectDate: "2025-11-01",
     mainImage: localImage(
       "/assets/img/portfolio/rastec/1.webp",
@@ -213,7 +271,7 @@ export const fallbackProjects: Project[] = [
     ),
     solution: paragraphBlock(
       "warehouse-solution",
-      "As frontend developer, I improved the ecommerce UI, product catalog structure, responsive category pages, and buying flow patterns for a cleaner business purchasing experience."
+      "I worked on the storefront frontend, improving the product catalog structure, responsive category pages, and quote and cart flows for business buyers."
     ),
     techStack: [
       "React",
@@ -239,6 +297,54 @@ export const fallbackProjects: Project[] = [
       title: "B2B Industrial Ecommerce Website Case Study",
       description:
         "Frontend case study for an industrial warehouse equipment ecommerce website using React, Svelte, responsive UI, quote flows, and product catalog improvements."
+    }
+  },
+  {
+    _id: "project-trafino",
+    title: "Trafino | B2B Ecommerce Storefront",
+    slug: "trafino",
+    shortDescription:
+      "Frontend development for Trafino’s AI Commerce Cloud storefront for traffic and worksite equipment.",
+    mainImage: localImage(
+      "/assets/img/portfolio/trafino/storefront.webp",
+      "Trafino’s online store for traffic and worksite equipment"
+    ),
+    solution: paragraphBlock(
+      "trafino-role",
+      "I contributed frontend development to Trafino’s online store on AI Commerce Cloud. The storefront brings together product browsing, stock availability by location, and quote requests for business buyers."
+    ),
+    techStack: ["AI Commerce Cloud", "Headless ecommerce"],
+    servicesProvided: ["Frontend development"],
+    projectUrl: "https://trafino.fi/",
+    featured: true,
+    seo: {
+      title: "Trafino B2B Ecommerce Frontend | Zohaib Ramzan",
+      description:
+        "My frontend work on Trafino’s AI Commerce Cloud storefront for traffic and worksite equipment."
+    }
+  },
+  {
+    _id: "project-suomen-voiteluainekauppa",
+    title: "Suomen Voiteluainekauppa | Wholesale Ecommerce Storefront",
+    slug: "suomen-voiteluainekauppa",
+    shortDescription:
+      "Frontend development for a Finnish wholesaler’s AI Commerce Cloud storefront for lubricants, filters, and workshop supplies.",
+    mainImage: localImage(
+      "/assets/img/portfolio/suomen-voiteluainekauppa/storefront.webp",
+      "Suomen Voiteluainekauppa’s online store for lubricants and filters"
+    ),
+    solution: paragraphBlock(
+      "suomen-voiteluainekauppa-role",
+      "I contributed frontend development to Suomen Voiteluainekauppa’s wholesale storefront on AI Commerce Cloud. The store offers a large product catalog and search tools that help buyers find compatible parts and supplies."
+    ),
+    techStack: ["AI Commerce Cloud", "Headless ecommerce"],
+    servicesProvided: ["Frontend development"],
+    projectUrl: "https://voiteluainekauppa.com/",
+    featured: true,
+    seo: {
+      title: "Suomen Voiteluainekauppa Ecommerce Frontend | Zohaib Ramzan",
+      description:
+        "My frontend work on Suomen Voiteluainekauppa’s AI Commerce Cloud storefront for lubricants, filters, and workshop supplies."
     }
   },
   {

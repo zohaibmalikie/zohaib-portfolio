@@ -2,7 +2,7 @@ import { isCanonicalPublicPage } from "@/lib/indexing";
 import { enrichPost } from "@/lib/blog-enrichment";
 import { withBlogPhotography } from "@/lib/blog-photography";
 
-import { canonicalProjectSlug, mergeProjects } from "@/lib/project-collections";
+import { canonicalProjectSlug, mergeCatalogProjects, mergeProjects } from "@/lib/project-collections";
 
 import { draftMode } from "next/headers";
 
@@ -129,7 +129,7 @@ export async function getHomePageData({ publishedOnly = false }: { publishedOnly
       ...(data.services?.length ? data.services : fallbackServices).filter((service) => !isAutomationOffer(service)),
       ...getAutomationOffers(data.services || [])
     ],
-    projects: mergeProjects(data.projects || [], fallbackProjects),
+    projects: mergeCatalogProjects(data.projects || [], fallbackProjects),
     posts: posts.filter((post) => isCanonicalPublicPage(`/blog/${post.slug}`, post.seo)).slice(0, 4),
     faqs: data.faqs?.length ? data.faqs : fallbackFaqs,
     testimonials: data.testimonials?.length
@@ -207,12 +207,12 @@ export async function getProjects(options?: { stega?: boolean; publishedOnly?: b
     publishedOnly: options?.publishedOnly
   });
 
-  return mergeProjects(projects, fallbackProjects);
+  return mergeCatalogProjects(projects, fallbackProjects);
 }
 
 export async function getProject(slug: string, options?: { stega?: boolean }) {
   const canonicalSlug = canonicalProjectSlug(slug);
-  const fallback = fallbackProjects.filter((project) => project.slug === canonicalSlug);
+  const fallback = fallbackProjects.filter((project) => canonicalProjectSlug(project.slug) === canonicalSlug);
   const project = await getData<Project | null>({
     query: PROJECT_QUERY,
     params: { slug: canonicalSlug, legacySlug: canonicalSlug === "ledstore" ? "ledstore-fi-ecommerce-ui-ux" : canonicalSlug },

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { canonicalPageUrl, canonicalSiteOrigin } from '../lib/url-policy.ts';
 import { parseBlogPage } from '../lib/pagination.ts';
-import { mergeProjects } from '../lib/project-collections.ts';
+import { mergeCatalogProjects, mergeProjects } from '../lib/project-collections.ts';
 import { serializeJsonLd } from '../lib/json-ld.ts';
 
 test('site origin rejects malformed schemes and normalizes deployment configuration', () => {
@@ -50,5 +50,14 @@ test('canonical project wins over its legacy alias regardless of CMS result orde
     assert.equal(merged[0].seo.noIndex, true);
     assert.equal(merged[0].seo.metaTitle, 'A descriptive case study');
     assert.equal(merged[0].shortDescription, 'Documented context');
+  }
+});
+
+test('the catalog omits both LedStore slugs from CMS and fallback results', () => {
+  const ledstore = { _id: 'ledstore', title: 'LedStore', slug: 'ledstore' };
+  const alias = { _id: 'alias', title: 'LedStore', slug: 'ledstore-fi-ecommerce-ui-ux' };
+  const project = { _id: 'rastec', title: 'Rastec', slug: 'warehouse-equipment-b2b-ecommerce' };
+  for (const primary of [[], [ledstore], [alias], [ledstore, alias]]) {
+    assert.deepEqual(mergeCatalogProjects(primary, [alias, project]).map(({ slug }) => slug), [project.slug]);
   }
 });

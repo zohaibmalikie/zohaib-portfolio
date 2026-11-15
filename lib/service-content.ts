@@ -102,7 +102,7 @@ export const serviceDetails: Record<string, Partial<Service>> = {
       { question: "Does a Next.js website guarantee better rankings?", answer: "No framework guarantees rankings. The implementation can support crawlable content, fast pages, clear metadata, and reliable publishing; search performance also depends on relevance, content, competition, and other signals." }
     ],
     relatedPostSlugs: ["contact-form-not-sending-enquiries", "hire-freelance-nextjs-developer-project-brief", "nextjs-technical-seo-checklist", "cms-publishing-workflow-checklist", "accessible-contact-form-checklist"],
-    relatedProjectSlugs: ["partco-electronics-store", "warehouse-equipment-b2b-ecommerce", "ledstore"],
+    relatedProjectSlugs: ["trafino", "suomen-voiteluainekauppa", "partco-electronics-store", "warehouse-equipment-b2b-ecommerce"],
     seo: { keywords: ["freelance Next.js developer", "remote React developer", "Sanity CMS development"], metaTitle: "Freelance Next.js & React Developer | Zohaib Ramzan", metaDescription: "Build a Next.js, React or SvelteKit frontend for your SaaS, ecommerce or business website, with CMS editing, API integration and a practical handoff." }
   },
   "technical-seo-performance": {
@@ -129,7 +129,7 @@ export const serviceDetails: Record<string, Partial<Service>> = {
       { question: "What access is useful for an SEO review?", answer: "Search Console access, the public site, relevant CMS or repository access, and available analytics can help. Sensitive credentials should be shared through approved account access methods, not the enquiry form." }
     ],
     relatedPostSlugs: ["technical-seo-audit-vs-monthly-seo", "technical-seo-audit-small-business", "core-web-vitals-prioritization", "search-console-pages-not-indexed"],
-    relatedProjectSlugs: ["ledstore", "partco-electronics-store"],
+    relatedProjectSlugs: ["partco-electronics-store", "kide-commerce"],
     seo: { keywords: ["technical SEO consultant", "Next.js SEO services", "Core Web Vitals optimization"], metaTitle: "Technical SEO & Website Performance Services | Zohaib Ramzan", metaDescription: "Improve technical SEO, page performance, metadata, internal links and enquiry journeys with evidence-led fixes for your business website." }
   }
 };
