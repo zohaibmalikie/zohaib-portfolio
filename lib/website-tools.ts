@@ -12,4 +12,16 @@ export const sitemapComparison = {
   description: "Compare two XML sitemaps to find added, removed and unchanged URLs. Review website changes and download the results for free."
 };
 
-export const websiteTools = [contactFormPlanner, sitemapComparison, redirectChecker];
+export const utmBuilder = {
+  path: "/tools/utm-builder",
+  name: "UTM Builder",
+  description: "Create UTM links for GA4 campaigns. Add source, medium and campaign tags, preserve existing URL parameters, and copy your tagged link for free."
+};
+
+export const serpPreview = {
+  path: "/tools/serp-preview",
+  name: "SERP Preview Tool",
+  description: "Preview a Google search snippet on desktop and mobile, check your title and meta description as you type, and copy the HTML tags for free."
+};
+
+export const websiteTools = [contactFormPlanner, sitemapComparison, redirectChecker, utmBuilder, serpPreview];

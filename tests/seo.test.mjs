@@ -6,6 +6,7 @@ import { mergeCatalogProjects, mergeProjects } from '../lib/project-collections.
 import { serializeJsonLd } from '../lib/json-ld.ts';
 import { auditRedirectMap, redirectFindingsCsv } from "../lib/redirect-map.ts";
 import { compareSitemapUrls, sitemapChangesCsv } from "../lib/sitemap-comparison.ts";
+import { buildSnippetTags, buildUtmLink } from "../lib/marketing-tools.ts";
 
 test('site origin rejects malformed schemes and normalizes deployment configuration', () => {
   const canonical = 'https://www.zohaibramzan.com';
@@ -126,4 +127,21 @@ test('sitemap comparisons preserve query and slash variants and can match across
     newDuplicates: 0
   });
   assert.match(sitemapChangesCsv(result), /removed,"https:\/\/old.example\/c\?q=1"/);
+});
+
+test('UTM links update owned tags and preserve other raw query entries and fragments', () => {
+  const address = 'https://example.com/page?keep=a%20b&flag&color=blue&color=green&%75tm_source=old&utm_source=older&utm_content=old#details';
+  const tags = { utm_source: 'News & Notes', utm_medium: 'email', utm_campaign: 'Winter 2026', utm_content: '', utm_term: '', utm_id: 'c-4' };
+  const result = buildUtmLink(address, tags);
+  assert.equal(result, 'https://example.com/page?keep=a%20b&flag&color=blue&color=green&utm_source=News+%26+Notes&utm_medium=email&utm_campaign=Winter+2026&utm_id=c-4#details');
+  assert.equal(buildUtmLink(address, { ...tags, utm_campaign: ' ' }), null);
+  assert.equal(buildUtmLink('javascript:alert(1)', tags), null);
+  assert.equal(buildUtmLink('https://user:pass@example.com', tags), null);
+});
+
+test('SERP HTML safely encodes text and attribute content without making empty tags', () => {
+  assert.equal(buildSnippetTags('  A & B <title>  ', 'Read the "guide" & <details>.'),
+    '<title>A &amp; B &lt;title&gt;</title>\n<meta name="description" content="Read the &quot;guide&quot; &amp; &lt;details&gt;.">');
+  assert.equal(buildSnippetTags(' ', 'A description'), '<meta name="description" content="A description">');
+  assert.equal(buildSnippetTags(' ', ' '), '');
 });

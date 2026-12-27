@@ -12,7 +12,7 @@ export async function generateMetadata() {
   const settings = await getSiteSettings({ stega: false });
   return buildMetadata({
     title: "Free Website and Automation Tools | Zohaib Ramzan",
-    description: "Compare XML sitemaps, check redirect maps, build a contact form test plan, or estimate automation savings with free browser tools.",
+    description: "Build UTM links, preview Google search snippets, compare XML sitemaps, check redirects, and estimate automation savings with free browser tools.",
     path: "/tools",
     settings
   });
@@ -31,12 +31,12 @@ export default function ToolsPage() {
       }} />
       <section className="page-hero"><div className="container">
         <div className="page-heading"><h1>Free website and automation tools</h1></div>
-        <p className="lead">Review a website release, plan a contact form test, or estimate automation savings. Use the tools in your browser without signing up.</p>
+        <p className="lead">Prepare campaign links, preview search snippets, and review website releases. Use the tools in your browser without signing up.</p>
       </div></section>
       <section className="section tools-page" style={{ paddingTop: 24 }} aria-label="Project planning tools">
         <div className="container">
           <section className="website-tool-directory" aria-labelledby="website-tools-heading">
-            <h2 id="website-tools-heading">Website launch and migration</h2>
+            <h2 id="website-tools-heading">Website and marketing tools</h2>
             <div className="planning-download-links">
               {websiteTools.map((tool) => <Link key={tool.path} href={tool.path}>
                 <strong>{tool.name} <span aria-hidden="true">↗</span></strong>
