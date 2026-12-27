@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { isCanonicalPublicPage } from "@/lib/indexing";
+import { redirectChecker } from "@/lib/redirect-map-tool";
 import { absoluteUrl, getImageUrl } from "@/lib/seo";
 import { getTopics } from "@/lib/topics";
 import { getPosts, getProjects, getServices } from "@/sanity/lib/fetchers";
@@ -10,7 +11,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getPosts({ stega: false, publishedOnly: true }), getProjects({ stega: false }), getServices({ publishedOnly: true }), getTopics({ publishedOnly: true })
   ]);
   return [
-    ...["/", "/services", "/work", "/blog", "/blog/topics", "/tools", "/contact"].map((path) => ({
+    ...["/", "/services", "/work", "/blog", "/blog/topics", "/tools", redirectChecker.path, "/contact"].map((path) => ({
       url: absoluteUrl(path),
       changeFrequency: "weekly" as const,
       priority: path === "/" ? 1 : 0.8

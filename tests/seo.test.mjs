@@ -4,6 +4,7 @@ import { canonicalPageUrl, canonicalSiteOrigin } from '../lib/url-policy.ts';
 import { parseBlogPage } from '../lib/pagination.ts';
 import { mergeCatalogProjects, mergeProjects } from '../lib/project-collections.ts';
 import { serializeJsonLd } from '../lib/json-ld.ts';
+import { auditRedirectMap, redirectFindingsCsv } from "../lib/redirect-map.ts";
 
 test('site origin rejects malformed schemes and normalizes deployment configuration', () => {
   const canonical = 'https://www.zohaibramzan.com';
@@ -60,4 +61,52 @@ test('the catalog omits both LedStore slugs from CMS and fallback results', () =
   for (const primary of [[], [ledstore], [alias], [ledstore, alias]]) {
     assert.deepEqual(mergeCatalogProjects(primary, [alias, project]).map(({ slug }) => slug), [project.slug]);
   }
+});
+
+test('redirect audit distinguishes chains, cycles, duplicates, conflicts and missing mappings', () => {
+  const csv = [
+    'source,destination,status',
+    '/old,/middle,301',
+    '/middle,/new,301',
+    '/other,/middle,308',
+    '/loop-a,/loop-b,301',
+    '/loop-b,/loop-a,301',
+    '/self,/self,301',
+    '/duplicate,/new,301',
+    '/duplicate,/new,301',
+    '/conflict,/new,301',
+    '/conflict,/other-new,308',
+    '/before-conflict,/conflict,301',
+    '/temporary,/new,302'
+  ].join('\r\n');
+  const { issues, rowCount, inventoryCount } = auditRedirectMap(csv, '', '/old\n/missing\n/missing\n/conflict');
+  assert.equal(rowCount, 12);
+  assert.equal(inventoryCount, 3);
+  assert.deepEqual(issues.filter((issue) => issue.type === 'chain').map((issue) => issue.source), ['/old', '/other']);
+  assert.deepEqual(issues.filter((issue) => issue.type === 'loop').map((issue) => issue.source), ['/loop-a', '/loop-b']);
+  for (const type of ['duplicate', 'conflict', 'self', 'temporary', 'missing']) {
+    assert.equal(issues.filter((issue) => issue.type === type).length, 1);
+  }
+  assert(!issues.some((issue) => issue.source === '/before-conflict'));
+});
+
+test('redirect CSV supports quoted commas, physical line references and safe findings exports', () => {
+  const csv = '\uFEFFstatus,old_url,new_url,note\r\n301,"/from,one",/to,"multi\r\nline"\r\n301,"=1+1",/to,bad\r\n';
+  const report = auditRedirectMap(csv);
+  assert.equal(report.sourceCount, 1);
+  assert.equal(report.issues[0].location, 'CSV line 4');
+  assert.match(redirectFindingsCsv(report), /"\x27=1\+1"/);
+  assert.throws(() => auditRedirectMap('"/a,/b'), /quoting/);
+  assert.throws(() => auditRedirectMap('source,status\n/a,301'), /source and destination/);
+});
+
+test('redirect matching preserves URL variants and needs an origin for mixed inputs', () => {
+  const csv = '/a,https://old.example/b,301\n/b,/new?x=1,301\n/new/?x=1,/final,301';
+  assert.throws(() => auditRedirectMap(csv), /site origin/);
+  assert.throws(() => auditRedirectMap(csv, 'https://old.example/subdir'), /origin/);
+  const { issues } = auditRedirectMap(csv, 'https://old.example');
+  assert.equal(issues.length, 1);
+  assert.equal(issues[0].type, 'chain');
+  assert.match(issues[0].detail, /2 redirects lead to https:\/\/old\.example\/new\?x=1/);
+  assert.equal(auditRedirectMap('/a,/b,', '', '/a').issues.length, 0);
 });
