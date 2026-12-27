@@ -128,7 +128,7 @@ export const serviceDetails: Record<string, Partial<Service>> = {
       { question: "Will you fix every page marked not indexed?", answer: "Not every exclusion is an error. Duplicates, redirects, filters, and intentionally unavailable pages can be correctly excluded. Important canonical pages are reviewed against the actual reported reason." },
       { question: "What access is useful for an SEO review?", answer: "Search Console access, the public site, relevant CMS or repository access, and available analytics can help. Sensitive credentials should be shared through approved account access methods, not the enquiry form." }
     ],
-    relatedPostSlugs: ["technical-seo-audit-vs-monthly-seo", "technical-seo-audit-small-business", "core-web-vitals-prioritization", "search-console-pages-not-indexed"],
+    relatedPostSlugs: ["website-migration-seo-checklist", "ecommerce-faceted-navigation-seo", "technical-seo-audit-vs-monthly-seo", "technical-seo-audit-small-business", "core-web-vitals-prioritization", "search-console-pages-not-indexed"],
     relatedProjectSlugs: ["partco-electronics-store", "kide-commerce"],
     seo: { keywords: ["technical SEO consultant", "Next.js SEO services", "Core Web Vitals optimization"], metaTitle: "Technical SEO & Website Performance Services | Zohaib Ramzan", metaDescription: "Improve technical SEO, page performance, metadata, internal links and enquiry journeys with evidence-led fixes for your business website." }
   }

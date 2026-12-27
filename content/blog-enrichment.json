@@ -2985,5 +2985,75 @@
         "description": "Reconcile uncertainty, retry the failed notification safely and verify the agreed outcome."
       }
     ]
+  },
+  "website-migration-seo-checklist": {
+    "source": "content/editorial-articles.json#website-migration-seo-checklist",
+    "faqs": [
+      {
+        "question": "Should I change page URLs just because I’m redesigning my website?",
+        "answer": "Keep a URL when the page still serves the same purpose and the existing address is usable. Change it where the new structure genuinely needs a different address, then map the old URL to its replacement."
+      },
+      {
+        "question": "How long should website migration redirects stay active?",
+        "answer": "Google recommends keeping site-move redirects in place for at least a year. Keep important redirects longer when existing links or bookmarks still send people to the old URLs."
+      },
+      {
+        "question": "Can I redirect a discontinued page to a general category?",
+        "answer": "Use a category if it genuinely helps readers find a relevant replacement. When no related replacement exists, an honest 404 or 410 matches the page’s removal."
+      }
+    ],
+    "visualSteps": [
+      {
+        "title": "Inventory the old URLs",
+        "description": "Combine crawl and sitemap URLs with known landing pages, downloads and campaign destinations."
+      },
+      {
+        "title": "Assign each outcome",
+        "description": "Record whether the URL stays, redirects to an equivalent page or returns a removal status."
+      },
+      {
+        "title": "Verify the release",
+        "description": "Check representative URLs, canonical destinations, internal links and sitemap entries on the public host."
+      },
+      {
+        "title": "Monitor old and new URLs",
+        "description": "Compare recognizable URL groups in Search Console and assign ownership for unexpected errors."
+      }
+    ]
+  },
+  "ecommerce-faceted-navigation-seo": {
+    "source": "content/editorial-articles.json#ecommerce-faceted-navigation-seo",
+    "faqs": [
+      {
+        "question": "Which product filter combinations deserve a dedicated landing page?",
+        "answer": "Choose combinations with a distinct shopping intent, dependable inventory and a clear place in the store’s navigation. Use a small reviewed list and give each approved collection its own stable address."
+      },
+      {
+        "question": "Will a canonical URL stop Google from crawling filter combinations?",
+        "answer": "A canonical points to the preferred version of duplicate or very similar content. Google can still crawl variants, so review unwanted crawl patterns and choose a policy suited to those URLs."
+      },
+      {
+        "question": "Can I hide ecommerce filter URLs if products are only linked from filtered views?",
+        "answer": "First give shoppers and crawlers another path to the products, such as linked category pages with crawlable pagination. Verify deep products can be reached before changing filter crawl rules."
+      }
+    ],
+    "visualSteps": [
+      {
+        "title": "Choose indexable collections",
+        "description": "Identify combinations that meet a clear shopping need and give them stable linked pages."
+      },
+      {
+        "title": "Group filter URL patterns",
+        "description": "Separate approved collections, shopper-only states, pagination and invalid combinations."
+      },
+      {
+        "title": "Check discovery paths",
+        "description": "Follow ordinary category links to products on later pages and verify their canonical destinations."
+      },
+      {
+        "title": "Validate a representative sample",
+        "description": "Compare robots access, response, canonical and sitemap membership with the catalog policy."
+      }
+    ]
   }
 }

@@ -528,6 +528,15 @@
     "prompt": "Use case: stylized-concept. Asset type: unique editorial blog cover, landscape 16:9. Primary request: a premium sculptural illustration about a website contact enquiry failing to reach a business inbox. One translucent ivory envelope travels along a carefully routed copper channel toward a dark green receiving tray; a single visible gap interrupts the channel and a small amber inspection light illuminates that gap. Refined charcoal stone surface, forest green, ivory and restrained copper, realistic tactile 3D materials, precise editorial composition, elegant side lighting, generous negative space. No text, no letters, no logos, no watermark, no human figures, no fake UI, no robot, no generic branching workflow. Conceptual artwork, not a screenshot or client evidence.",
     "alt": "An ivory envelope on a copper delivery channel interrupted by a gap before a green inbox tray",
     "source": "AI-generated original editorial artwork"
+  },
+  "website-migration-seo-checklist": {
+    "prompt": "Landscape tactile 3D illustration of three old browser tiles on a navy surface, each connected by a separate colored path to its new browser tile.",
+    "alt": "Three old browser windows linked by arrows to their corresponding new windows",
+    "source": "AI-generated original editorial artwork"
+  },
+  "ecommerce-faceted-navigation-seo": {
+    "prompt": "Landscape tactile 3D illustration of a coral ecommerce filter panel and a grid of ceramic product cards on a violet studio backdrop.",
+    "alt": "A coral filter panel beside a grid of product cards, with selected items lit in amber",
+    "source": "AI-generated original editorial artwork"
   }
-
 }

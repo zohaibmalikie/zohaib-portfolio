@@ -127,3 +127,9 @@ Content validation, lint, TypeScript, five native SEO tests, production build an
 Publication state at preparation: tested candidate. The exact production revision and verification are recorded in the private release report after deployment.
 
 Publication confirmed: content commit `437889e49541edb158e8cfac1f9a8e8103415667` reached production READY as `dpl_B3RtE9MBCwmq93FsjPPf3ANuTH36` on the existing domain aliases. The live guide returned the new worked example and excerpt, the original publication date and cover, the November 6 modified date and five matching FAQ answers. Verified the primary links, canonical, sitemap, robots, discovery and service-selected contact path. No test enquiry was sent. The earlier candidate state is historical.
+
+## 28 December 2026 — Website migration and ecommerce filter guides
+
+Prepared two practical technical SEO guides for redesigns and ecommerce catalogs. The migration guide explains redirect mapping and launch checks. The ecommerce guide explains which collections to make discoverable and how to keep deeper product pages reachable. Both draw on Google Search Central documentation and include an illustrative example, original cover art, three FAQs and four walkthrough steps. Added contextual links from relevant existing guides and the technical SEO service.
+
+The live baseline crawl passed. Search Console performance reads were paused by the connector’s account limit, and URL inspection returned a permission error. Topic selection used the portfolio’s services and existing coverage. No current Google position was verified.
