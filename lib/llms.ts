@@ -1,6 +1,6 @@
 import { describeAutomationOffer, isAutomationOffer } from "@/lib/automation-offers";
 import { toPlainText } from "@/lib/content-utils";
-import { redirectChecker } from "@/lib/redirect-map-tool";
+import { websiteTools } from "@/lib/website-tools";
 import { absoluteUrl } from "@/lib/seo";
 import type { HomePageData } from "@/types/sanity";
 
@@ -23,7 +23,7 @@ export function buildLlmsTxt({ settings, services, projects, posts, topics = [] 
 ${link("Services", "/services", "Scope, process, deliverables and pricing context for five development and automation services.")}
 ${link("Selected work", "/work", "Real website and ecommerce implementation examples.")}
 ${link("Practical tools", "/tools", "Service finder, automation savings calculator and downloadable audit resources.")}
-${link(redirectChecker.name, redirectChecker.path, redirectChecker.description)}
+${websiteTools.map(({ name, path, description }) => link(name, path, description)).join("\n")}
 ${link("Guides", "/blog", "Practical engineering, publishing and automation articles.")}
 ${link("Topic reading paths", "/blog/topics", "Curated starting points and related services.")}
 ${link("Contact", "/contact", "Prepare a WhatsApp enquiry or use direct contact links.")}

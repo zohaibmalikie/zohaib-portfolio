@@ -5,6 +5,7 @@ import { parseBlogPage } from '../lib/pagination.ts';
 import { mergeCatalogProjects, mergeProjects } from '../lib/project-collections.ts';
 import { serializeJsonLd } from '../lib/json-ld.ts';
 import { auditRedirectMap, redirectFindingsCsv } from "../lib/redirect-map.ts";
+import { compareSitemapUrls, sitemapChangesCsv } from "../lib/sitemap-comparison.ts";
 
 test('site origin rejects malformed schemes and normalizes deployment configuration', () => {
   const canonical = 'https://www.zohaibramzan.com';
@@ -109,4 +110,20 @@ test('redirect matching preserves URL variants and needs an origin for mixed inp
   assert.equal(issues[0].type, 'chain');
   assert.match(issues[0].detail, /2 redirects lead to https:\/\/old\.example\/new\?x=1/);
   assert.equal(auditRedirectMap('/a,/b,', '', '/a').issues.length, 0);
+});
+
+test('sitemap comparisons preserve query and slash variants and can match across origins', () => {
+  const urls = (values) => values.map((value) => new URL(value));
+  const before = urls(['https://old.example/a', 'https://old.example/a', 'https://old.example/b/', 'https://old.example/c?q=1']);
+  const after = urls(['https://new.example/a', 'https://new.example/b', 'https://new.example/c?q=2']);
+  assert.equal(compareSitemapUrls(before, after).matched, 0);
+  const result = compareSitemapUrls(before, after, true);
+  assert.deepEqual(result, {
+    added: ['https://new.example/b', 'https://new.example/c?q=2'],
+    removed: ['https://old.example/b/', 'https://old.example/c?q=1'],
+    matched: 1,
+    oldDuplicates: 1,
+    newDuplicates: 0
+  });
+  assert.match(sitemapChangesCsv(result), /removed,"https:\/\/old.example\/c\?q=1"/);
 });

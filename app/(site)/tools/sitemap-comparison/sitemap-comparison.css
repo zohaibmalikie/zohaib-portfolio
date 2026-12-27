@@ -1,0 +1,30 @@
+.sitemap-comparison-page .page-hero { padding-bottom: clamp(28px, 5vw, 58px); }
+.sitemap-workspace { display: grid; gap: 24px; }
+.sitemap-panel { min-width: 0; padding: clamp(18px, 3vw, 34px); border: 1px solid var(--line-strong); background: var(--surface); }
+.sitemap-panel-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-bottom: 18px; }
+.sitemap-panel-heading h2, .sitemap-guide h2 { margin: 0; font-size: clamp(1.5rem, 3vw, 2.2rem); letter-spacing: -.04em; }
+.sitemap-panel fieldset { margin: 0; min-width: 0; padding: 0; border: 0; }
+.sitemap-inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.sitemap-inputs label { display: block; margin-bottom: 8px; font-size: .9rem; font-weight: 600; }
+.sitemap-inputs textarea { display: block; width: 100%; margin: 0 0 12px; resize: vertical; padding: 12px; border: 1px solid var(--line-strong); border-radius: 4px; background: var(--surface-2); color: var(--ink); font: .86rem/1.5 var(--font-mono), monospace; }
+.sitemap-inputs input { display: block; width: 100%; font: inherit; font-size: .85rem; color: var(--muted-2); }
+.sitemap-match-option { display: flex; align-items: center; gap: 9px; margin-top: 24px; font-weight: 600; }
+.sitemap-match-option input { accent-color: var(--primary); }
+.sitemap-hint { color: var(--muted-2); font-size: .86rem; margin: 8px 0 16px; }
+.sitemap-error { margin-top: 15px; padding-left: 10px; border-left: 2px solid var(--danger); overflow-wrap: anywhere; }
+.sitemap-comparison-page :is(button, input, textarea, a):focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.sitemap-totals { display: flex; flex-wrap: wrap; gap: 14px 30px; margin: 0 0 18px; }
+.sitemap-totals dt { color: var(--muted-2); font-size: .85rem; }
+.sitemap-totals dd { margin: 2px 0 0; color: var(--primary); font: 600 2rem var(--font-display); }
+.sitemap-filters { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.sitemap-filters button[aria-pressed="true"] { border-color: var(--primary); }
+.sitemap-comparison-page button:disabled { opacity: .55; cursor: default; }
+.sitemap-changes { padding: 0; margin: 14px 0; list-style: none; }
+.sitemap-changes li { border-top: 1px solid var(--line); padding: 10px 0; overflow-wrap: anywhere; }
+.sitemap-guide { margin: 54px 0 72px; max-width: 800px; }
+.sitemap-guide ol { padding-left: 23px; }
+.sitemap-guide :is(li, p) { color: var(--muted-2); margin-top: 14px; }
+.sitemap-guide a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 690px) {
+  .sitemap-inputs { grid-template-columns: minmax(0, 1fr); }
+}
