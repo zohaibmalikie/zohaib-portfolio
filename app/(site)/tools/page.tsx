@@ -12,7 +12,7 @@ export async function generateMetadata() {
   const settings = await getSiteSettings({ stega: false });
   return buildMetadata({
     title: "Free Website and Automation Tools | Zohaib Ramzan",
-    description: "Build UTM links, preview Google search snippets, compare XML sitemaps, check redirects, and estimate automation savings with free browser tools.",
+    description: "Convert JSON to CSV, build a CMS publishing checklist, create UTM links, compare XML sitemaps and review redirects with free browser tools.",
     path: "/tools",
     settings
   });
@@ -31,7 +31,7 @@ export default function ToolsPage() {
       }} />
       <section className="page-hero"><div className="container">
         <div className="page-heading"><h1>Free website and automation tools</h1></div>
-        <p className="lead">Prepare campaign links, preview search snippets, and review website releases. Use the tools in your browser without signing up.</p>
+        <p className="lead">Convert API data, prepare publishing checklists, and review website releases. Use the tools in your browser without signing up.</p>
       </div></section>
       <section className="section tools-page" style={{ paddingTop: 24 }} aria-label="Project planning tools">
         <div className="container">

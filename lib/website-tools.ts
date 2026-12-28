@@ -24,4 +24,18 @@ export const serpPreview = {
   description: "Preview a Google search snippet on desktop and mobile, check your title and meta description as you type, and copy the HTML tags for free."
 };
 
-export const websiteTools = [contactFormPlanner, sitemapComparison, redirectChecker, utmBuilder, serpPreview];
+export const jsonToCsvTool = {
+  path: "/tools/json-to-csv",
+  name: "JSON to CSV Converter",
+  description: "Convert JSON to CSV online for free. Flatten nested objects, select records inside an API response and download CSV in your browser."
+};
+
+export const cmsPublishingChecklist = {
+  path: "/tools/cms-publishing-checklist",
+  name: "CMS Publishing Checklist Builder",
+  description: "Generate a free CMS publishing workflow checklist. Customize draft review, approval, live verification and URL changes, then download it."
+};
+
+export const websiteTools = [
+  cmsPublishingChecklist, jsonToCsvTool, contactFormPlanner, sitemapComparison, redirectChecker, utmBuilder, serpPreview
+];

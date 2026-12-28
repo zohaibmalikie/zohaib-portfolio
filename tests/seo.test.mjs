@@ -7,6 +7,8 @@ import { serializeJsonLd } from '../lib/json-ld.ts';
 import { auditRedirectMap, redirectFindingsCsv } from "../lib/redirect-map.ts";
 import { compareSitemapUrls, sitemapChangesCsv } from "../lib/sitemap-comparison.ts";
 import { buildSnippetTags, buildUtmLink } from "../lib/marketing-tools.ts";
+import { jsonToCsv } from "../lib/json-to-csv.ts";
+import { publishingPlanMarkdown } from "../lib/cms-publishing-plan.ts";
 
 test('site origin rejects malformed schemes and normalizes deployment configuration', () => {
   const canonical = 'https://www.zohaibramzan.com';
@@ -144,4 +146,26 @@ test('SERP HTML safely encodes text and attribute content without making empty t
     '<title>A &amp; B &lt;title&gt;</title>\n<meta name="description" content="Read the &quot;guide&quot; &amp; &lt;details&gt;.">');
   assert.equal(buildSnippetTags(' ', 'A description'), '<meta name="description" content="A description">');
   assert.equal(buildSnippetTags(' ', ' '), '');
+});
+
+test('JSON to CSV selects nested data, preserves literal dotted keys and quotes CSV fields', () => {
+  const data = { 'data/items': [{ name: 'A, "B"', 'details.stock': 'literal', details: { stock: -2 }, tags: ['a'], text: '=1+1' }, { name: 'Next' }] };
+  const report = jsonToCsv(JSON.stringify(data), '/data~1items', true);
+  assert.equal(report.rows, 2);
+  assert.equal(report.columns, 5);
+  assert.match(report.csv, /"details\\\.stock","details\.stock"/);
+  assert.match(report.csv, /"A, ""B""","literal","-2","\[""a""\]","'=1\+1"/);
+  assert.match(report.csv, /"Next","","","",""/);
+  assert.throws(() => jsonToCsv('{"data":[]}', '/missing', true), /does not exist/);
+  assert.throws(() => jsonToCsv('[1,2]', '', true), /array of objects/);
+});
+
+test('CMS checklist adapts to preview access, URL changes and content type', () => {
+  const plan = publishingPlanMarkdown({ content: 'Product page', preview: false, urlChange: true });
+  assert.match(plan, /product specs, prices, availability/);
+  assert.match(plan, /controlled staging draft/);
+  assert.match(plan, /permanent redirect/);
+  const stable = publishingPlanMarkdown({ content: 'Article', preview: true, urlChange: false });
+  assert.match(stable, /authorized preview/);
+  assert.doesNotMatch(stable, /Prepare the URL change/);
 });

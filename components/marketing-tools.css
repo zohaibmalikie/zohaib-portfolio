@@ -48,3 +48,13 @@
 @media (max-width: 420px) {
   .marketing-campaign-fields { grid-template-columns: minmax(0, 1fr); }
 }
+.utility-form fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.utility-form .utility-option { display: flex; gap: 8px; align-items: center; margin: 16px 0; }
+.utility-form .utility-option input { width: auto; accent-color: var(--primary); }
+.utility-form select { width: 100%; padding: 11px; background: var(--surface-2); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 4px; font: inherit; }
+.utility-form select:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.utility-download { margin-top: 14px; }
+.utility-download summary { cursor: pointer; }
+.utility-checklist { padding-left: 24px; }
+.utility-checklist li { margin-block: 12px; }
+.utility-checklist p { margin: 3px 0; color: var(--muted-2); font-size: .9rem; }
